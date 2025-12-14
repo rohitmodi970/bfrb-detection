@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Gesture Video Renderer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        input[type="file"] {
+            padding: 8px;
+        }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .status.info {
+            background: #e3f2fd;
+            color: #1976d2;
+            display: block;
+        }
+        
+        .status.success {
+            background: #e8f5e9;
+            color: #388e3c;
+            display: block;
+        }
+        
+        .status.error {
+            background: #ffebee;
+            color: #d32f2f;
+            display: block;
+        }
+        
+        .sequences-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .sequence-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .sequence-item:hover {
+            background: #f5f5f5;
+        }
+        
+        .sequence-item.selected {
+            background: #e3f2fd;
+        }
+        
+        .sequence-item:last-child {
+            border-bottom: none;
+        }
+        
+        .sequence-details {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        
+        video {
+            width: 100%;
+            max-width: 100%;
+            margin-top: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .progress {
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #007bff;
+            width: 0%;
+            animation: indeterminate 1.5s infinite;
+        }
+        
+        @keyframes indeterminate {
+            0% { width: 0%; margin-left: 0%; }
+            50% { width: 50%; margin-left: 25%; }
+            100% { width: 0%; margin-left: 100%; }
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Hand Gesture Video Renderer</h1>
+        
+        <div class="section">
+            <label for="csvFile">CSV File *</label>
+            <input type="file" id="csvFile" accept=".csv" required>
+        </div>
+        
+        <div class="section">
+            <label>Filters (Optional)</label>
+            <div class="row">
+                <div>
+                    <label for="subject">Subject ID</label>
+                    <input type="text" id="subject" placeholder="e.g., SUBJ_032761">
+                </div>
+                <div>
+                    <label for="gesture">Gesture</label>
+                    <input type="text" id="gesture" placeholder="e.g., Wave hello">
+                </div>
+            </div>
+            <div class="row" style="margin-top: 15px;">
+                <div>
+                    <label for="behavior">Behavior</label>
+                    <input type="text" id="behavior" placeholder="Optional">
+                </div>
+                <div>
+                    <label for="phase">Phase</label>
+                    <input type="text" id="phase" placeholder="Optional">
+                </div>
+            </div>
+            <div class="row" style="margin-top: 15px;">
+                <div>
+                    <label for="orientation">Orientation</label>
+                    <input type="text" id="orientation" placeholder="Optional">
+                </div>
+                <div>
+                    <label for="framerate">Framerate</label>
+                    <input type="number" id="framerate" value="10" min="1" max="60">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="button-group">
+                <button id="getSequences">Get Available Sequences</button>
+                <button id="renderVideo" disabled>Render Video</button>
+            </div>
+        </div>
+        
+        <div id="sequencesList" class="sequences-list" style="display: none;"></div>
+        
+        <div class="progress" id="progress">
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+        
+        <div id="status" class="status"></div>
+        
+        <video id="videoPlayer" controls></video>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        let selectedSequenceIndex = 0;
+        let availableSequences = [];
+        
+        const elements = {
+            csvFile: document.getElementById('csvFile'),
+            subject: document.getElementById('subject'),
+            gesture: document.getElementById('gesture'),
+            behavior: document.getElementById('behavior'),
+            phase: document.getElementById('phase'),
+            orientation: document.getElementById('orientation'),
+            framerate: document.getElementById('framerate'),
+            getSequences: document.getElementById('getSequences'),
+            renderVideo: document.getElementById('renderVideo'),
+            sequencesList: document.getElementById('sequencesList'),
+            status: document.getElementById('status'),
+            progress: document.getElementById('progress'),
+            videoPlayer: document.getElementById('videoPlayer')
+        };
+        
+        function showStatus(message, type = 'info') {
+            elements.status.textContent = message;
+            elements.status.className = `status ${type}`;
+        }
+        
+        function showProgress() {
+            elements.progress.style.display = 'block';
+        }
+        
+        function hideProgress() {
+            elements.progress.style.display = 'none';
+        }
+        
+        function getFormData() {
+            const formData = new FormData();
+            const file = elements.csvFile.files[0];
+            
+            if (!file) {
+                throw new Error('Please select a CSV file');
+            }
+            
+            formData.append('file', file);
+            
+            if (elements.subject.value) formData.append('subject', elements.subject.value);
+            if (elements.gesture.value) formData.append('gesture', elements.gesture.value);
+            if (elements.behavior.value) formData.append('behavior', elements.behavior.value);
+            if (elements.phase.value) formData.append('phase', elements.phase.value);
+            if (elements.orientation.value) formData.append('orientation', elements.orientation.value);
+            
+            return formData;
+        }
+        
+        async function getSequences() {
+            try {
+                showStatus('Loading sequences...', 'info');
+                showProgress();
+                elements.getSequences.disabled = true;
+                elements.videoPlayer.style.display = 'none';
+                
+                const formData = getFormData();
+                
+                const response = await fetch(`${API_URL}/sequences`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Failed to get sequences');
+                }
+                
+                const data = await response.json();
+                availableSequences = data.sequences;
+                
+                displaySequences(data.sequences);
+                showStatus(`Found ${data.total_sequences} sequence(s)`, 'success');
+                elements.renderVideo.disabled = false;
+                
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+                elements.renderVideo.disabled = true;
+            } finally {
+                hideProgress();
+                elements.getSequences.disabled = false;
+            }
+        }
+        
+        function displaySequences(sequences) {
+            elements.sequencesList.innerHTML = '';
+            elements.sequencesList.style.display = 'block';
+            
+            sequences.forEach((seq, index) => {
+                const item = document.createElement('div');
+                item.className = 'sequence-item' + (index === 0 ? ' selected' : '');
+                item.innerHTML = `
+                    <strong>Sequence ${index}</strong>
+                    <div class="sequence-details">
+                        Subject: ${seq.subject} | Gesture: ${seq.gesture}<br>
+                        Behavior: ${seq.behavior} | Phase: ${seq.phase} | Frames: ${seq.frame_count}
+                    </div>
+                `;
+                
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.sequence-item').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    item.classList.add('selected');
+                    selectedSequenceIndex = index;
+                });
+                
+                elements.sequencesList.appendChild(item);
+            });
+        }
+        
+        async function renderVideo() {
+            try {
+                showStatus('Rendering video... This may take several minutes.', 'info');
+                showProgress();
+                elements.renderVideo.disabled = true;
+                elements.getSequences.disabled = true;
+                elements.videoPlayer.style.display = 'none';
+                
+                const formData = getFormData();
+                formData.append('framerate', elements.framerate.value);
+                formData.append('sequence_index', selectedSequenceIndex.toString());
+                formData.append('use_cache', 'true');
+                
+                const response = await fetch(`${API_URL}/render`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const error = await response.json();
+                    console.error('Full error details:', error); // Add this line
+                    throw new Error(error.error || 'Failed to render video');
+                }
+                
+                const blob = await response.blob();
+                const videoUrl = URL.createObjectURL(blob);
+                
+                elements.videoPlayer.src = videoUrl;
+                elements.videoPlayer.style.display = 'block';
+                elements.videoPlayer.load();
+                
+                showStatus('Video rendered successfully!', 'success');
+                
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+            } finally {
+                hideProgress();
+                elements.renderVideo.disabled = false;
+                elements.getSequences.disabled = false;
+            }
+        }
+        
+        // Event listeners
+        elements.getSequences.addEventListener('click', getSequences);
+        elements.renderVideo.addEventListener('click', renderVideo);
+        
+        elements.csvFile.addEventListener('change', () => {
+            elements.renderVideo.disabled = true;
+            elements.sequencesList.style.display = 'none';
+            elements.videoPlayer.style.display = 'none';
+            if (elements.csvFile.files[0]) {
+                showStatus('CSV file selected. Click "Get Available Sequences" to continue.', 'info');
+            }
+        });
+    </script>
+</body>
+</html>

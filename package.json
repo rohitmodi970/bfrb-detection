@@ -5,8 +5,11 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
+    "dev:web": "turbo dev --filter=web",
+    "dev:backend": "turbo dev --filter=@workspace/backend",
     "lint": "turbo lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "backend:install": "cd apps/backend && pip install -r requirements.txt"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",

@@ -1,0 +1,21 @@
+Top misclassifications (count, actual -> predicted):
+4943: Neck - pinch skin -> Neck - scratch
+2685: Neck - scratch -> Text on phone
+2609: Cheek - pinch skin -> Neck - scratch
+2346: Eyebrow - pull hair -> Text on phone
+2137: Forehead - pull hairline -> Forehead - scratch
+2032: Eyelash - pull hair -> Text on phone
+1962: Forehead - pull hairline -> Text on phone
+1924: Cheek - pinch skin -> Text on phone
+1789: Eyebrow - pull hair -> Forehead - scratch
+1786: Pull air toward your face -> Write name in air
+1777: Forehead - scratch -> Text on phone
+1759: Above ear - pull hair -> Text on phone
+1744: Eyebrow - pull hair -> Neck - scratch
+1672: Drink from bottle/cup -> Text on phone
+1606: Eyelash - pull hair -> Neck - scratch
+1560: Wave hello -> Text on phone
+1539: Wave hello -> Write name in air
+1527: Above ear - pull hair -> Neck - scratch
+1473: Neck - pinch skin -> Text on phone
+1365: Write name in air -> Wave hello

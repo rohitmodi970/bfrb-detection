@@ -1,0 +1,24 @@
+                                            precision    recall  f1-score   support
+
+                     Above ear - pull hair       0.62      0.40      0.48     10140
+                        Cheek - pinch skin       0.45      0.33      0.38     10031
+                     Drink from bottle/cup       0.86      0.06      0.11      3273
+                       Eyebrow - pull hair       0.42      0.21      0.28     11076
+                       Eyelash - pull hair       0.46      0.16      0.24     10055
+Feel around in tray and pull out an object       0.76      0.53      0.62      4278
+                  Forehead - pull hairline       0.47      0.31      0.38     10201
+                        Forehead - scratch       0.43      0.54      0.47     10231
+                            Glasses on/off       0.68      0.34      0.45      3385
+                         Neck - pinch skin       0.61      0.15      0.24     10127
+                            Neck - scratch       0.29      0.63      0.39     14155
+                       Pinch knee/leg skin       0.86      0.02      0.04      2461
+                 Pull air toward your face       0.58      0.29      0.39      7686
+                     Scratch knee/leg skin       0.54      0.19      0.28      3082
+                             Text on phone       0.32      0.82      0.46     14616
+                                Wave hello       0.42      0.42      0.42      8589
+                         Write name in air       0.39      0.46      0.42      7817
+                         Write name on leg       0.44      0.35      0.39      2534
+
+                                  accuracy                           0.40    143737
+                                 macro avg       0.53      0.34      0.36    143737
+                              weighted avg       0.48      0.40      0.37    143737

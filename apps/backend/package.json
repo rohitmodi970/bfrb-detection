@@ -1,0 +1,12 @@
+{
+  "name": "@workspace/backend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "python app.py",
+    "start": "gunicorn app:app",
+    "install-deps": "pip install -r requirements.txt",
+    "lint": "echo 'Add Python linting here'",
+    "type-check": "echo 'Add Python type checking here'"
+  }
+}
