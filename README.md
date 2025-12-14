@@ -10,12 +10,26 @@ This application processes IMU (accelerometer, gyroscope, quaternion) and therma
 - **Provide confidence-adjusted insights** for specific location-gesture-posture combinations
 - **Generate detailed behavior reports** with gesture distribution analytics
 
-## Team Members
+## Team Structure
 
-- **[Team Member 1]** - [Role]
-- **[Team Member 2]** - [Role]
-- **[Team Member 3]** - [Role]
-- **[Team Member 4]** - [Role]
+The project is developed by a team of five members, with each member having clearly defined roles and responsibilities to ensure effective collaboration.
+
+- **Rohit Kumar Modi** - Team Leader and Full Stack Developer  
+  Responsible for overall project planning, coordination among team members, task distribution, and monitoring progress. Ensures timely completion of milestones.
+
+- **Rohit Sharma** - Machine Learning and Deep Learning Developer  
+  Handles model selection, training, optimization, and evaluation. Responsible for implementing machine learning and deep learning algorithms for behavior detection.
+
+- **Rishu Raj** - Web Developer and Research  
+  Responsible for researching existing methods, studying related work, and developing a web interface for project demonstration and visualization of results.
+
+- **Ritika Shaw** - Project Report and Research  
+  Handles documentation, report writing, formatting, and research support. Ensures clarity and correctness of the project report.
+
+- **Rudraksh Jaiswal** - Presentation Developer  
+  Responsible for creating project presentations, slides, diagrams, and visual explanations for reviews and final submission.
+
+All team members work collaboratively and support each other when required.
 
 ## Tech Stack
 
